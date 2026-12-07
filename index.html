@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopee — E-Commerce & Analytics UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Shopee<span>Hub</span></div>
+      <nav class="nav-links">
+        <a href="#belanja" class="nav-btn active">Belanja & Checkout</a>
+        <a href="#pesanan" class="nav-btn">Pesanan & SPX</a>
+        <a href="#analitik" class="nav-btn">Dashboard Analitik</a>
+      </nav>
+      <div class="user-badge">Gold Member</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. BELANJA & CHECKOUT -->
+    <section id="belanja" class="section-block">
+      <div class="grid-2">
+        <!-- Katalog Produk -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Katalog Produk</h2>
+            <span class="tag-promo">Flash Sale 12.12</span>
+          </div>
+
+          <div class="product-grid">
+            <div class="product-item">
+              <div>
+                <span class="badge-mall">Shopee Mall</span>
+                <h4>Smartphone Pro X1 5G</h4>
+                <p class="store-name">TechMall • FBS Cikarang</p>
+                <p class="specs">12GB / 256GB • Obsidian Black</p>
+                <div class="price">Rp 4.500.000</div>
+                <div class="stock">Stok: 5</div>
+              </div>
+              <button class="btn-primary" type="button">+ Keranjang</button>
+            </div>
+
+            <div class="product-item">
+              <div>
+                <span class="badge-mall">Shopee Mall</span>
+                <h4>TWS Earbuds ANC</h4>
+                <p class="store-name">TechMall • FBS Cikarang</p>
+                <p class="specs">Bluetooth 5.3 • 30 Jam • IPX5</p>
+                <div class="price">Rp 350.000</div>
+                <div class="stock">Stok: 6</div>
+              </div>
+              <button class="btn-primary" type="button">+ Keranjang</button>
+            </div>
+
+            <div class="product-item">
+              <div>
+                <span class="badge-star">Star Seller</span>
+                <h4>Kaos Oversize Cotton</h4>
+                <p class="store-name">UrbanStyle • Jakarta Barat</p>
+                <p class="specs">Size XL • Cotton Combed 24s</p>
+                <div class="price">Rp 95.000</div>
+                <div class="stock">Stok: 10</div>
+              </div>
+              <button class="btn-primary" type="button">+ Keranjang</button>
+            </div>
+
+            <div class="product-item">
+              <div>
+                <span class="badge-umkm">UMKM</span>
+                <h4>Kopi Arabika Gayo 250g</h4>
+                <p class="store-name">KopiNusantara • Bandung</p>
+                <p class="specs">Medium Roast • 250g • Halal</p>
+                <div class="price">Rp 75.000</div>
+                <div class="stock">Stok: 8</div>
+              </div>
+              <button class="btn-primary" type="button">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Checkout -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Checkout</h2>
+            <span class="meta-text">2 Toko</span>
+          </div>
+
+          <div class="cart-box">
+            <div class="cart-row">
+              <div>
+                <strong>Smartphone Pro X1 5G</strong>
+                <span class="cart-sub">TechMall • x1</span>
+              </div>
+              <strong>Rp 4.500.000</strong>
+            </div>
+            <div class="cart-row">
+              <div>
+                <strong>Kaos Oversize Cotton</strong>
+                <span class="cart-sub">UrbanStyle • x2</span>
+              </div>
+              <strong>Rp 190.000</strong>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>No. HP Penerima</label>
+              <input type="text" value="081234567890" readonly>
+            </div>
+            <div class="form-group">
+              <label>Pengiriman</label>
+              <select>
+                <option selected>SPX Express (Reguler)</option>
+                <option>SPX Instant</option>
+                <option>J&amp;T Express</option>
+                <option>SiCepat</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Voucher</label>
+              <select>
+                <option selected>Voucher Shopee - Rp 50.000</option>
+                <option>Voucher Toko - Rp 15.000</option>
+                <option>Tanpa Voucher</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Metode Pembayaran</label>
+              <select>
+                <option selected>ShopeePay</option>
+                <option>SPayLater</option>
+                <option>Virtual Account</option>
+                <option>QRIS</option>
+                <option>COD</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="sum-line"><span>Subtotal Produk</span><span>Rp 4.690.000</span></div>
+            <div class="sum-line"><span>Diskon Voucher</span><span class="text-green">- Rp 50.000</span></div>
+            <div class="sum-line total-line"><span>Total Pembayaran</span><strong>Rp 4.640.000</strong></div>
+          </div>
+
+          <button class="btn-primary full-width" type="button">Buat Pesanan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PESANAN & LACAK PAKET SPX -->
+    <section id="pesanan" class="section-block">
+      <div class="grid-2">
+        <!-- Daftar Pesanan -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Daftar Pesanan</h2>
+            <span class="meta-text">Checkout #CHK-20261212-55109</span>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Pesanan</th>
+                  <th>Toko</th>
+                  <th>Produk</th>
+                  <th>Total</th>
+                  <th>Pembayaran</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ORD-77412</strong></td>
+                  <td>TechMall</td>
+                  <td>Smartphone Pro X1 5G (x1)</td>
+                  <td>Rp 4.475.000</td>
+                  <td>ShopeePay</td>
+                  <td><span class="pill pill-escrow">Garansi Shopee</span></td>
+                </tr>
+                <tr>
+                  <td><strong>ORD-77413</strong></td>
+                  <td>UrbanStyle</td>
+                  <td>Kaos Oversize Cotton (x2)</td>
+                  <td>Rp 165.000</td>
+                  <td>ShopeePay</td>
+                  <td><span class="pill pill-done">Selesai</span></td>
+                </tr>
+                <tr>
+                  <td><strong>ORD-77401</strong></td>
+                  <td>KopiNusantara</td>
+                  <td>Kopi Arabika Gayo (x1)</td>
+                  <td>Rp 75.000</td>
+                  <td>QRIS</td>
+                  <td><span class="pill pill-return">Retur</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pelacakan Paket SPX -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Lacak Paket SPX Express</h2>
+            <span class="awb-chip">SPXID06991283746</span>
+          </div>
+
+          <div class="tracking-meta">
+            <div><span>Asal</span><strong>FBS Gudang Cikarang 02</strong></div>
+            <div><span>Tujuan</span><strong>Jakarta Barat</strong></div>
+            <div><span>Estimasi Tiba</span><strong>13 Des 2026</strong></div>
+          </div>
+
+          <ul class="timeline">
+            <li class="active">
+              <div class="time">13 Des • 08:12</div>
+              <div class="event">
+                <strong>Sedang Diantar Kurir</strong>
+                <span>Kebon Jeruk Delivery Hub • Kurir DRV-JKT-9042</span>
+              </div>
+            </li>
+            <li>
+              <div class="time">12 Des • 18:40</div>
+              <div class="event">
+                <strong>Tiba di Pusat Sortir</strong>
+                <span>Cakung First Mile Hub</span>
+              </div>
+            </li>
+            <li>
+              <div class="time">12 Des • 10:05</div>
+              <div class="event">
+                <strong>Paket Dikemas</strong>
+                <span>FBS Gudang Cikarang 02</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DASHBOARD ANALITIK -->
+    <section id="analitik" class="section-block">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Gross GMV</span>
+          <h3>Rp 4.765.000</h3>
+        </div>
+        <div class="kpi-card">
+          <span>Net GMV</span>
+          <h3>Rp 4.640.000</h3>
+        </div>
+        <div class="kpi-card">
+          <span>Komisi Platform</span>
+          <h3>Rp 232.000</h3>
+        </div>
+        <div class="kpi-card">
+          <span>Unit Terjual</span>
+          <h3>3 Unit</h3>
+        </div>
+        <div class="kpi-card">
+          <span>Ketepatan SLA</span>
+          <h3>96,4%</h3>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="card-header">
+          <h2>Laporan Transaksi &amp; Keamanan</h2>
+          <div class="filter-group">
+            <select>
+              <option selected>Kampanye: 12.12</option>
+              <option>Kampanye: 11.11</option>
+              <option>Payday</option>
+            </select>
+            <select>
+              <option selected>Semua Kanal</option>
+              <option>Flash Sale</option>
+              <option>Shopee Live</option>
+              <option>Search</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Pembeli</th>
+                <th>No. HP</th>
+                <th>Produk</th>
+                <th>Kanal</th>
+                <th>Qty</th>
+                <th>Diskon</th>
+                <th>Net GMV</th>
+                <th>Keamanan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ORD-77412</strong></td>
+                <td>Gold • Jakarta Barat</td>
+                <td><code>0812-****-7890</code></td>
+                <td>Smartphone Pro X1 5G</td>
+                <td>Flash Sale</td>
+                <td>1</td>
+                <td>Rp 25.000</td>
+                <td><strong>Rp 4.475.000</strong></td>
+                <td><span class="pill pill-done">Normal</span></td>
+              </tr>
+              <tr>
+                <td><strong>ORD-77413</strong></td>
+                <td>Gold • Jakarta Barat</td>
+                <td><code>0812-****-7890</code></td>
+                <td>Kaos Oversize Cotton</td>
+                <td>Flash Sale</td>
+                <td>2</td>
+                <td>Rp 25.000</td>
+                <td><strong>Rp 165.000</strong></td>
+                <td><span class="pill pill-done">Normal</span></td>
+              </tr>
+              <tr>
+                <td><strong>ORD-77401</strong></td>
+                <td>Silver • Bandung</td>
+                <td><code>0857-****-1124</code></td>
+                <td>Kopi Arabika Gayo 250g</td>
+                <td>Shopee Live</td>
+                <td>1</td>
+                <td>Rp 0</td>
+                <td><strong>Rp 75.000</strong></td>
+                <td><span class="pill pill-return">Anomali</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
