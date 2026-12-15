@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopee Seller Centre — Instant Pickup Recovery (HTML &amp; CSS)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">S</span>
+        <div>
+          <h1>Shopee Seller Centre</h1>
+          <p class="subtitle">Penanganan Kendala Pengiriman Instant &amp; Instant Prioritas</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <div class="seller-info">
+          <div><strong>Toko Elektronik Jaya Official</strong></div>
+          <div>Penjual: Budi Hartono (ID #1)</div>
+        </div>
+        <span class="badge badge-neutral">Versi HTML &amp; CSS</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- Pure CSS Main Tab Radios -->
+    <input type="radio" name="main-tab" id="tab-radio-orders" class="sr-radio" checked />
+    <input type="radio" name="main-tab" id="tab-radio-audit" class="sr-radio" />
+    <input type="radio" name="main-tab" id="tab-radio-database" class="sr-radio" />
+
+    <nav class="tabs" aria-label="Navigasi Utama">
+      <label for="tab-radio-orders" class="tab tab-label-orders">Daftar Pesanan</label>
+      <label for="tab-radio-audit" class="tab tab-label-audit">Riwayat &amp; Audit Log</label>
+      <label for="tab-radio-database" class="tab tab-label-database">Database Viewer (9 Tabel)</label>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: DAFTAR PESANAN                                               -->
+    <!-- =================================================================== -->
+    <section class="tab-content panel-orders">
+      <div class="summary-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Pesanan Instant</div>
+          <div class="stat-value">5</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Bisa Atur Ulang Pickup</div>
+          <div class="stat-value orange">1</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Bisa Jadwalkan Ulang Pickup</div>
+          <div class="stat-value amber">2</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Slot Waktu Habis</div>
+          <div class="stat-value red">1</div>
+        </div>
+      </div>
+
+      <div class="card filter-shell">
+        <!-- Pure CSS Filter Radios -->
+        <input type="radio" name="order-filter" id="filter-all" class="sr-radio" checked />
+        <input type="radio" name="order-filter" id="filter-atur" class="sr-radio" />
+        <input type="radio" name="order-filter" id="filter-jadwalkan" class="sr-radio" />
+        <input type="radio" name="order-filter" id="filter-expired" class="sr-radio" />
+        <input type="radio" name="order-filter" id="filter-active" class="sr-radio" />
+
+        <div class="card-header">
+          <div>
+            <h2>Pelacakan Status Terpadu Pesanan Instant</h2>
+            <p class="muted">Menampilkan status pesanan, status kurir aktif (maks. 1 kurir/pesanan), dan jam pickup secara terpadu.</p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter Status Pesanan">
+            <label for="filter-all" class="pill filter-pill-all">Semua</label>
+            <label for="filter-atur" class="pill filter-pill-atur">Atur Ulang</label>
+            <label for="filter-jadwalkan" class="pill filter-pill-jadwalkan">Jadwalkan Ulang</label>
+            <label for="filter-expired" class="pill filter-pill-expired">Slot Habis</label>
+            <label for="filter-active" class="pill filter-pill-active">Kurir Aktif</label>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="orders-table">
+            <colgroup>
+              <col class="col-order" />
+              <col class="col-status" />
+              <col class="col-courier" />
+              <col class="col-pickup" />
+              <col class="col-deadline" />
+              <col class="col-action" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Pesanan &amp; Pembeli</th>
+                <th>Status Pesanan</th>
+                <th>Status &amp; Kurir Aktif</th>
+                <th>Jam Pickup</th>
+                <th>Batas Waktu</th>
+                <th>Aksi Pemulihan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Order #1001: Eligible Atur Ulang Pickup (FR-02) -->
+              <tr class="order-row row-atur">
+                <td data-label="Pesanan &amp; Pembeli" class="nowrap">
+                  <div class="cell-main">Order #1001</div>
+                  <div class="cell-sub">Pembeli: Rina Kusuma</div>
+                </td>
+                <td data-label="Status Pesanan" class="nowrap">
+                  <span class="badge badge-warn">Courier Search Stopped</span>
+                </td>
+                <td data-label="Status &amp; Kurir Aktif" class="nowrap">
+                  <span class="badge badge-warn">Search Stopped</span>
+                  <div class="cell-sub">Belum ada kurir aktif</div>
+                </td>
+                <td data-label="Jam Pickup" class="nowrap">
+                  <span class="badge badge-success">Open</span>
+                  <div class="cell-sub">15 Des 2026, 09.00 &ndash; 15 Des 2026, 11.00</div>
+                </td>
+                <td data-label="Batas Waktu" class="nowrap">
+                  <div class="cell-sub"><strong>Verifikasi:</strong> 15 Des 2026, 08.00</div>
+                  <div class="cell-sub"><strong>Batal Otomatis:</strong> 16 Des 2026, 08.00</div>
+                </td>
+                <td data-label="Aksi Pemulihan" class="action-cell">
+                  <a href="#modal-atur-ulang" class="btn btn-primary action-control">Atur Ulang Pickup</a>
+                  <div class="cell-sub">Sisa 20.0 jam sebelum batal otomatis.</div>
+                </td>
+              </tr>
+
+              <!-- Order #1002: Eligible Jadwalkan Ulang Pickup (FR-03) -->
+              <tr class="order-row row-jadwalkan">
+                <td data-label="Pesanan &amp; Pembeli" class="nowrap">
+                  <div class="cell-main">Order #1002</div>
+                  <div class="cell-sub">Pembeli: Dimas Pratama</div>
+                </td>
+                <td data-label="Status Pesanan" class="nowrap">
+                  <span class="badge badge-info">Courier Assigned</span>
+                </td>
+                <td data-label="Status &amp; Kurir Aktif" class="nowrap">
+                  <span class="badge badge-info">Assigned</span>
+                  <div class="cell-sub">Agus Setiawan (GoSend Instant)</div>
+                </td>
+                <td data-label="Jam Pickup" class="nowrap">
+                  <span class="badge badge-danger">Expired</span>
+                  <div class="cell-sub">15 Des 2026, 06.00 &ndash; 15 Des 2026, 09.00</div>
+                </td>
+                <td data-label="Batas Waktu" class="nowrap">
+                  <div class="cell-sub"><strong>Verifikasi:</strong> 15 Des 2026, 05.00</div>
+                  <div class="cell-sub"><strong>Batal Otomatis:</strong> 16 Des 2026, 05.00</div>
+                </td>
+                <td data-label="Aksi Pemulihan" class="action-cell">
+                  <a href="#modal-jadwalkan-ulang" class="btn btn-warn action-control">Jadwalkan Ulang Pickup</a>
+                  <div class="cell-sub">Kurir belum pickup dan sudah lewat 3.0 jam dari jam pickup berakhir.</div>
+                </td>
+              </tr>
+
+              <!-- Order #1003: EXPIRED_NO_SLOT (FR-05) -->
+              <tr class="order-row row-expired">
+                <td data-label="Pesanan &amp; Pembeli" class="nowrap">
+                  <div class="cell-main">Order #1003</div>
+                  <div class="cell-sub">Pembeli: Sari Wulandari</div>
+                </td>
+                <td data-label="Status Pesanan" class="nowrap">
+                  <span class="badge badge-danger">Expired (No Slot)</span>
+                </td>
+                <td data-label="Status &amp; Kurir Aktif" class="nowrap">
+                  <span class="badge badge-warn">Search Stopped</span>
+                  <div class="cell-sub">Belum ada kurir aktif</div>
+                </td>
+                <td data-label="Jam Pickup" class="nowrap">
+                  <span class="badge badge-danger">Expired</span>
+                  <div class="cell-sub">14 Des 2026, 14.00 &ndash; 14 Des 2026, 17.00</div>
+                </td>
+                <td data-label="Batas Waktu" class="nowrap">
+                  <div class="cell-sub"><strong>Verifikasi:</strong> 14 Des 2026, 12.30</div>
+                  <div class="cell-sub"><strong>Batal Otomatis:</strong> 15 Des 2026, 12.30</div>
+                </td>
+                <td data-label="Aksi Pemulihan" class="action-cell">
+                  <a href="#modal-expired" class="btn btn-danger-outline action-control">Slot Waktu Habis &mdash; Info</a>
+                  <div class="cell-sub">Batas waktu pemulihan telah lewat</div>
+                </td>
+              </tr>
+
+              <!-- Order #1004: Normal / Menunggu Pickup (FR-04) -->
+              <tr class="order-row row-active">
+                <td data-label="Pesanan &amp; Pembeli" class="nowrap">
+                  <div class="cell-main">Order #1004</div>
+                  <div class="cell-sub">Pembeli: Fajar Nugroho</div>
+                </td>
+                <td data-label="Status Pesanan" class="nowrap">
+                  <span class="badge badge-info">Courier Assigned</span>
+                </td>
+                <td data-label="Status &amp; Kurir Aktif" class="nowrap">
+                  <span class="badge badge-info">Assigned</span>
+                  <div class="cell-sub">Rizky Ramadhan (SPX Express Instant)</div>
+                </td>
+                <td data-label="Jam Pickup" class="nowrap">
+                  <span class="badge badge-success">Open</span>
+                  <div class="cell-sub">15 Des 2026, 11.00 &ndash; 15 Des 2026, 13.30</div>
+                </td>
+                <td data-label="Batas Waktu" class="nowrap">
+                  <div class="cell-sub"><strong>Verifikasi:</strong> 15 Des 2026, 10.30</div>
+                  <div class="cell-sub"><strong>Batal Otomatis:</strong> 16 Des 2026, 10.30</div>
+                </td>
+                <td data-label="Aksi Pemulihan" class="action-cell">
+                  <span class="btn btn-status-muted action-control">Menunggu Pickup</span>
+                  <div class="cell-sub">Kurir sedang dijadwalkan untuk melakukan pickup.</div>
+                </td>
+              </tr>
+
+              <!-- Order #1005: Eligible Jadwalkan Ulang Pickup (FR-03) -->
+              <tr class="order-row row-jadwalkan">
+                <td data-label="Pesanan &amp; Pembeli" class="nowrap">
+                  <div class="cell-main">Order #1005</div>
+                  <div class="cell-sub">Pembeli: Nadia Putri</div>
+                </td>
+                <td data-label="Status Pesanan" class="nowrap">
+                  <span class="badge badge-info">Courier Assigned</span>
+                </td>
+                <td data-label="Status &amp; Kurir Aktif" class="nowrap">
+                  <span class="badge badge-info">Assigned</span>
+                  <div class="cell-sub">Hendra Wijaya (GrabExpress Instant)</div>
+                </td>
+                <td data-label="Jam Pickup" class="nowrap">
+                  <span class="badge badge-danger">Expired</span>
+                  <div class="cell-sub">15 Des 2026, 07.00 &ndash; 15 Des 2026, 09.30</div>
+                </td>
+                <td data-label="Batas Waktu" class="nowrap">
+                  <div class="cell-sub"><strong>Verifikasi:</strong> 15 Des 2026, 06.00</div>
+                  <div class="cell-sub"><strong>Batal Otomatis:</strong> 16 Des 2026, 06.00</div>
+                </td>
+                <td data-label="Aksi Pemulihan" class="action-cell">
+                  <a href="#modal-jadwalkan-ulang" class="btn btn-warn action-control">Jadwalkan Ulang Pickup</a>
+                  <div class="cell-sub">Kurir belum pickup dan sudah lewat 2.5 jam dari jam pickup berakhir.</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: RIWAYAT & AUDIT LOG                                          -->
+    <!-- =================================================================== -->
+    <section class="tab-content panel-audit">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Audit Log Aktivitas Pemulihan</h2>
+            <p class="muted">Catatan permanen setiap aksi Atur Ulang Pickup dan Jadwalkan Ulang Pickup beserta alasan dan perubahan status.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Audit ID</th>
+                <th>Waktu</th>
+                <th>Order ID</th>
+                <th>Aksi</th>
+                <th>Oleh</th>
+                <th>Alasan</th>
+                <th>Status Sebelum &rarr; Sesudah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="nowrap">#701</td>
+                <td class="nowrap">15 Des 2026, 10.15</td>
+                <td class="nowrap"><strong>#1004</strong></td>
+                <td class="nowrap"><span class="badge badge-info">Atur Ulang Pickup</span></td>
+                <td class="nowrap">Budi Hartono (Seller)</td>
+                <td class="reason-cell">Pencarian kurir sebelumnya berhenti karena tidak tersedia kurir aktif di area toko.</td>
+                <td class="nowrap">
+                  <div class="cell-sub">Courier Search Stopped / Search Stopped</div>
+                  <div class="cell-main">&rarr; Courier Assigned / Assigned</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Riwayat Status Pesanan</h2>
+            <p class="muted">Rekaman kronologis perubahan status pesanan dan status kurir.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>History ID</th>
+                <th>Order ID</th>
+                <th>Status Pesanan</th>
+                <th>Status Kurir</th>
+                <th>Waktu Tercatat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="nowrap">#605</td>
+                <td class="nowrap"><strong>#1005</strong></td>
+                <td class="nowrap"><span class="badge badge-info">Courier Assigned</span></td>
+                <td class="nowrap"><span class="badge badge-info">Assigned</span></td>
+                <td class="nowrap">15 Des 2026, 06.30</td>
+              </tr>
+              <tr>
+                <td class="nowrap">#604</td>
+                <td class="nowrap"><strong>#1004</strong></td>
+                <td class="nowrap"><span class="badge badge-info">Courier Assigned</span></td>
+                <td class="nowrap"><span class="badge badge-info">Assigned</span></td>
+                <td class="nowrap">15 Des 2026, 10.15</td>
+              </tr>
+              <tr>
+                <td class="nowrap">#603</td>
+                <td class="nowrap"><strong>#1003</strong></td>
+                <td class="nowrap"><span class="badge badge-danger">Expired (No Slot)</span></td>
+                <td class="nowrap"><span class="badge badge-warn">Search Stopped</span></td>
+                <td class="nowrap">15 Des 2026, 11.30</td>
+              </tr>
+              <tr>
+                <td class="nowrap">#602</td>
+                <td class="nowrap"><strong>#1002</strong></td>
+                <td class="nowrap"><span class="badge badge-info">Courier Assigned</span></td>
+                <td class="nowrap"><span class="badge badge-info">Assigned</span></td>
+                <td class="nowrap">15 Des 2026, 05.30</td>
+              </tr>
+              <tr>
+                <td class="nowrap">#601</td>
+                <td class="nowrap"><strong>#1001</strong></td>
+                <td class="nowrap"><span class="badge badge-warn">Courier Search Stopped</span></td>
+                <td class="nowrap"><span class="badge badge-warn">Search Stopped</span></td>
+                <td class="nowrap">15 Des 2026, 10.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: DATABASE VIEWER (9 TABEL PHYSICAL DESIGN)                    -->
+    <!-- =================================================================== -->
+    <section class="tab-content panel-database">
+      <div class="card db-shell">
+        <div class="card-header">
+          <div>
+            <h2>Database Viewer (Sesuai Physical Design)</h2>
+            <p class="muted">Inspeksi langsung data relasional pada 9 tabel sesuai rancangan database Shopee Instant Pickup Recovery.</p>
+          </div>
+        </div>
+
+        <!-- Pure CSS DB Table Switcher Radios -->
+        <input type="radio" name="db-table" id="db-seller" class="sr-radio" />
+        <input type="radio" name="db-table" id="db-buyer" class="sr-radio" />
+        <input type="radio" name="db-table" id="db-courier" class="sr-radio" />
+        <input type="radio" name="db-table" id="db-orders" class="sr-radio" checked />
+        <input type="radio" name="db-table" id="db-window" class="sr-radio" />
+        <input type="radio" name="db-table" id="db-assignment" class="sr-radio" />
+        <input type="radio" name="db-table" id="db-recovery" class="sr-radio" />
+        <input type="radio" name="db-table" id="db-history" class="sr-radio" />
+        <input type="radio" name="db-table" id="db-audit" class="sr-radio" />
+
+        <div class="db-pills">
+          <label for="db-seller" class="pill db-pill-seller">SELLER (1)</label>
+          <label for="db-buyer" class="pill db-pill-buyer">BUYER (5)</label>
+          <label for="db-courier" class="pill db-pill-courier">COURIER (4)</label>
+          <label for="db-orders" class="pill db-pill-orders">ORDERS (5)</label>
+          <label for="db-window" class="pill db-pill-window">PICKUP_WINDOW (5)</label>
+          <label for="db-assignment" class="pill db-pill-assignment">COURIER_ASSIGNMENT (5)</label>
+          <label for="db-recovery" class="pill db-pill-recovery">PICKUP_RECOVERY_ACTION (1)</label>
+          <label for="db-history" class="pill db-pill-history">ORDER_STATUS_HISTORY (5)</label>
+          <label for="db-audit" class="pill db-pill-audit">AUDIT_LOG (1)</label>
+        </div>
+
+        <!-- Table: SELLER -->
+        <div class="table-wrap db-panel db-panel-seller">
+          <table class="db-table">
+            <thead>
+              <tr><th>seller_id</th><th>seller_name</th><th>shop_name</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Budi Hartono</td><td>Toko Elektronik Jaya Official</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table: BUYER -->
+        <div class="table-wrap db-panel db-panel-buyer">
+          <table class="db-table">
+            <thead>
+              <tr><th>buyer_id</th><th>buyer_name</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>101</td><td>Rina Kusuma</td></tr>
+              <tr><td>102</td><td>Dimas Pratama</td></tr>
+              <tr><td>103</td><td>Sari Wulandari</td></tr>
+              <tr><td>104</td><td>Fajar Nugroho</td></tr>
+              <tr><td>105</td><td>Nadia Putri</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table: COURIER -->
+        <div class="table-wrap db-panel db-panel-courier">
+          <table class="db-table">
+            <thead>
+              <tr><th>courier_id</th><th>courier_name</th><th>courier_type</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>201</td><td>Agus Setiawan</td><td>GoSend Instant</td></tr>
+              <tr><td>202</td><td>Hendra Wijaya</td><td>GrabExpress Instant</td></tr>
+              <tr><td>203</td><td>Rizky Ramadhan</td><td>SPX Express Instant</td></tr>
+              <tr><td>204</td><td>Dedi Kurniawan</td><td>SPX Express Instant Prioritas</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table: ORDERS -->
+        <div class="table-wrap db-panel db-panel-orders">
+          <table class="db-table">
+            <thead>
+              <tr><th>order_id</th><th>seller_id</th><th>buyer_id</th><th>order_status</th><th>verified_at</th><th>auto_cancel_deadline</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1001</td><td>1</td><td>101</td><td>COURIER_SEARCH_STOPPED</td><td>15 Des 2026, 08.00</td><td>16 Des 2026, 08.00</td></tr>
+              <tr><td>1002</td><td>1</td><td>102</td><td>COURIER_ASSIGNED</td><td>15 Des 2026, 05.00</td><td>16 Des 2026, 05.00</td></tr>
+              <tr><td>1003</td><td>1</td><td>103</td><td>EXPIRED_NO_SLOT</td><td>14 Des 2026, 12.30</td><td>15 Des 2026, 12.30</td></tr>
+              <tr><td>1004</td><td>1</td><td>104</td><td>COURIER_ASSIGNED</td><td>15 Des 2026, 10.30</td><td>16 Des 2026, 10.30</td></tr>
+              <tr><td>1005</td><td>1</td><td>105</td><td>COURIER_ASSIGNED</td><td>15 Des 2026, 06.00</td><td>16 Des 2026, 06.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table: PICKUP_WINDOW -->
+        <div class="table-wrap db-panel db-panel-window">
+          <table class="db-table">
+            <thead>
+              <tr><th>pickup_window_id</th><th>order_id</th><th>pickup_start_at</th><th>pickup_end_at</th><th>window_status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>301</td><td>1001</td><td>15 Des 2026, 09.00</td><td>15 Des 2026, 11.00</td><td>OPEN</td></tr>
+              <tr><td>302</td><td>1002</td><td>15 Des 2026, 06.00</td><td>15 Des 2026, 09.00</td><td>EXPIRED</td></tr>
+              <tr><td>303</td><td>1003</td><td>14 Des 2026, 14.00</td><td>14 Des 2026, 17.00</td><td>EXPIRED</td></tr>
+              <tr><td>304</td><td>1004</td><td>15 Des 2026, 11.00</td><td>15 Des 2026, 13.30</td><td>OPEN</td></tr>
+              <tr><td>305</td><td>1005</td><td>15 Des 2026, 07.00</td><td>15 Des 2026, 09.30</td><td>EXPIRED</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table: COURIER_ASSIGNMENT -->
+        <div class="table-wrap db-panel db-panel-assignment">
+          <table class="db-table">
+            <thead>
+              <tr><th>assignment_id</th><th>order_id</th><th>courier_id</th><th>assignment_status</th><th>assigned_at</th><th>pickup_at</th><th>cancelled_at</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>401</td><td>1001</td><td class="muted">NULL</td><td>SEARCH_STOPPED</td><td class="muted">NULL</td><td class="muted">NULL</td><td class="muted">NULL</td></tr>
+              <tr><td>402</td><td>1002</td><td>201</td><td>ASSIGNED</td><td>15 Des 2026, 05.30</td><td class="muted">NULL</td><td class="muted">NULL</td></tr>
+              <tr><td>403</td><td>1003</td><td class="muted">NULL</td><td>SEARCH_STOPPED</td><td class="muted">NULL</td><td class="muted">NULL</td><td class="muted">NULL</td></tr>
+              <tr><td>404</td><td>1004</td><td>203</td><td>ASSIGNED</td><td>15 Des 2026, 10.15</td><td class="muted">NULL</td><td class="muted">NULL</td></tr>
+              <tr><td>405</td><td>1005</td><td>202</td><td>ASSIGNED</td><td>15 Des 2026, 06.30</td><td class="muted">NULL</td><td class="muted">NULL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table: PICKUP_RECOVERY_ACTION -->
+        <div class="table-wrap db-panel db-panel-recovery">
+          <table class="db-table">
+            <thead>
+              <tr><th>recovery_action_id</th><th>order_id</th><th>pickup_window_id</th><th>old_assignment_id</th><th>new_assignment_id</th><th>action_type</th><th>eligibility_status</th><th>reason</th><th>created_at</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>501</td><td>1004</td><td>304</td><td class="muted">NULL</td><td>404</td><td>ATUR_ULANG_PICKUP</td><td>ELIGIBLE</td><td>Pencarian kurir sebelumnya berhenti karena tidak tersedia kurir aktif di area toko.</td><td>15 Des 2026, 10.15</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table: ORDER_STATUS_HISTORY -->
+        <div class="table-wrap db-panel db-panel-history">
+          <table class="db-table">
+            <thead>
+              <tr><th>history_id</th><th>order_id</th><th>order_status</th><th>courier_status</th><th>recorded_at</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>601</td><td>1001</td><td>COURIER_SEARCH_STOPPED</td><td>SEARCH_STOPPED</td><td>15 Des 2026, 10.00</td></tr>
+              <tr><td>602</td><td>1002</td><td>COURIER_ASSIGNED</td><td>ASSIGNED</td><td>15 Des 2026, 05.30</td></tr>
+              <tr><td>603</td><td>1003</td><td>EXPIRED_NO_SLOT</td><td>SEARCH_STOPPED</td><td>15 Des 2026, 11.30</td></tr>
+              <tr><td>604</td><td>1004</td><td>COURIER_ASSIGNED</td><td>ASSIGNED</td><td>15 Des 2026, 10.15</td></tr>
+              <tr><td>605</td><td>1005</td><td>COURIER_ASSIGNED</td><td>ASSIGNED</td><td>15 Des 2026, 06.30</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table: AUDIT_LOG -->
+        <div class="table-wrap db-panel db-panel-audit">
+          <table class="db-table">
+            <thead>
+              <tr><th>audit_id</th><th>recovery_action_id</th><th>action_by</th><th>reason</th><th>status_before</th><th>status_after</th><th>created_at</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>701</td><td>501</td><td>Budi Hartono (Seller)</td><td>Pencarian kurir sebelumnya berhenti karena tidak tersedia kurir aktif di area toko.</td><td>COURIER_SEARCH_STOPPED / SEARCH_STOPPED</td><td>COURIER_ASSIGNED / ASSIGNED</td><td>15 Des 2026, 10.15</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PURE CSS :target MODALS (NO JAVASCRIPT)                               -->
+  <!-- ===================================================================== -->
+  <div id="modal-atur-ulang" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Atur Ulang Pickup &mdash; Order #1001</h3>
+        <a href="#" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info">
+          Pencarian kurir sebelumnya berhenti karena tidak tersedia kurir aktif. Sistem akan memulai pencarian &amp; menugaskan 1 kurir aktif baru.
+        </div>
+        <div class="form-group">
+          <label for="staticCourier">Pilih Kurir Pengganti</label>
+          <select id="staticCourier" class="input">
+            <option>Agus Setiawan &mdash; GoSend Instant</option>
+            <option>Hendra Wijaya &mdash; GrabExpress Instant</option>
+            <option>Rizky Ramadhan &mdash; SPX Express Instant</option>
+            <option>Dedi Kurniawan &mdash; SPX Express Instant Prioritas</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="staticReason">Alasan Pemulihan (dicatat di Audit Log)</label>
+          <textarea id="staticReason">Pencarian kurir sebelumnya berhenti karena tidak tersedia kurir aktif di area toko.</textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="#" class="btn btn-outline">Batal</a>
+        <a href="#" class="btn btn-primary">Konfirmasi Atur Ulang</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-jadwalkan-ulang" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Jadwalkan Ulang Pickup</h3>
+        <a href="#" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-warn">
+          Kurir sebelumnya belum melakukan pickup melewati 2 jam dari jam pickup berakhir. Penugasan lama akan <strong>dibatalkan</strong> dan dialihkan ke kurir baru.
+        </div>
+        <div class="form-group">
+          <label>Slot Pickup Hari Operasional Berikutnya</label>
+          <input class="input" type="text" readonly value="16 Des 2026, 09.00 &ndash; 16 Des 2026, 12.00" />
+        </div>
+        <div class="form-group">
+          <label for="staticNewCourier">Kurir Baru</label>
+          <select id="staticNewCourier" class="input">
+            <option>Rizky Ramadhan &mdash; SPX Express Instant</option>
+            <option>Dedi Kurniawan &mdash; SPX Express Instant Prioritas</option>
+            <option>Hendra Wijaya &mdash; GrabExpress Instant</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="staticRescheduleReason">Alasan Jadwal Ulang (dicatat di Audit Log)</label>
+          <textarea id="staticRescheduleReason">Kurir yang ditugaskan tidak datang melakukan pickup lebih dari 2 jam sejak jam pickup berakhir.</textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="#" class="btn btn-outline">Batal</a>
+        <a href="#" class="btn btn-warn">Konfirmasi Jadwalkan Ulang</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-expired" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Slot Waktu Habis &mdash; Order #1003</h3>
+        <a href="#" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-danger">
+          <strong>Opsi Atur Ulang Pickup tidak dapat digunakan (Expired &mdash; No Slot).</strong><br />
+          Slot waktu pemulihan tidak tersedia karena sudah melewati batas 23 jam sejak pesanan diverifikasi dan sisa waktu kurang dari 1 jam sebelum pembatalan otomatis.
+        </div>
+        <p class="modal-note">
+          Sesuai aturan sistem, opsi <em>Atur Ulang Pickup</em> hanya tersedia maksimal <strong>23 jam sejak pesanan terverifikasi</strong> dan minimal <strong>1 jam sebelum batas waktu pembatalan otomatis</strong>.
+        </p>
+        <p class="modal-note">
+          Silakan hubungi Pembeli atau Shopee Customer Service untuk penanganan pesanan ini lebih lanjut.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <a href="#" class="btn btn-primary">Mengerti</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
